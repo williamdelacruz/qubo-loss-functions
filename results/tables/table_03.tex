@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering
+\caption{Maximum absolute fidelity error $\varepsilon_\ell^{\max}$ with respect to the encoded reference objectives and maximum absolute error $\Delta_\ell^{\max}(K)$ relative to the original losses for binary precisions $K=4,5,6$. RMSE is additionally reported for the polynomial approximations to the 0--1 loss.}
+\label{tab:loss-approximation-fidelity}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Loss & $K$ & \shortstack[l]{Fidelity error\\$\varepsilon_\ell^{\max}$} & \shortstack[l]{Approx. error\\$\Delta_\ell^{\max}(K)$} & RMSE \\
+\midrule
+$q$-loss & 4 & 0 & 0.540000 & --- \\
+ & 5 & 0 & 0.275494 & --- \\
+ & 6 & 0 & 0.139172 & --- \\
+\addlinespace[3pt]
+BCE ($y=0,1$) & 4 & 0 & 0.674997 & --- \\
+ & 5 & 0 & 0.674997 & --- \\
+ & 6 & 0 & 0.674997 & --- \\
+\addlinespace[3pt]
+Cubic & 4 & 0 & 0.497194 & 0.194204 \\
+ & 5 & 0 & 0.497194 & 0.189133 \\
+ & 6 & 0 & 0.497194 & 0.187877 \\
+\addlinespace[3pt]
+Sixth-degree & 4 & 0 & 0.509675 & 0.172685 \\
+ & 5 & 0 & 0.509675 & 0.162116 \\
+ & 6 & 0 & 0.509675 & 0.158690 \\
+\bottomrule
+\end{tabular}
+\end{table*}

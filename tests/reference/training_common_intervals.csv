@@ -1,0 +1,9 @@
+loss,common_interval,min_3bit_exact,min_4bit_exact,optimal_models_3bit,optimal_models_4bit,delta_4_minus_3_exact
+MSE,"[-1,3/4]",1/16,11/192,1,1,-1/192
+MSE,"[-3/4,1]",1/16,3/64,2,1,-1/64
+MAE,"[-1,3/4]",1/6,1/6,1,1,0
+MAE,"[-3/4,1]",1/6,1/6,2,3,0
+hinge,"[-1,3/4]",23/48,23/48,1,2,0
+hinge,"[-3/4,1]",5/12,5/12,3,5,0
+squared-hinge,"[-1,3/4]",73/192,143/384,1,1,-1/128
+squared-hinge,"[-3/4,1]",7/24,109/384,1,1,-1/128

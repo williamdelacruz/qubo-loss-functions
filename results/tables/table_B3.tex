@@ -1,0 +1,44 @@
+\begin{table*}[t]
+\centering
+\caption{Minimum and maximum absolute nonzero QUBO coefficients (Min./Max.) and quadratization penalties $\lambda_R$ for each evaluated configuration.}
+\label{tab:loss-qubo-coefficient-ranges}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Loss & Setting &
+\shortstack[l]{$K=4$\\Min./Max.} &
+\shortstack[l]{$K=5$\\Min./Max.} &
+\shortstack[l]{$K=6$\\Min./Max.} \\
+\midrule
+MSE & --- & $(0.25,\ 4)$ & $(0.0625,\ 4)$ & $(0.015625,\ 4)$ \\
+\addlinespace[3pt]
+MAE & $M=1$ & $(0.125,\ 14)$ & $(0.03125,\ 14)$ & $(0.0078125,\ 14)$ \\
+ & $M=10$ & $(1.25,\ 122)$ & $(0.3125,\ 122)$ & $(0.078125,\ 122)$ \\
+ & $M=100$ & $(12.5,\ 1202)$ & $(3.125,\ 1202)$ & $(0.78125,\ 1202)$ \\
+\addlinespace[3pt]
+Hinge & $M=1$ & $(0.125,\ 16)$ & $(0.03125,\ 16)$ & $(0.0078125,\ 16)$ \\
+ & $M=10$ & $(0.25,\ 160)$ & $(0.125,\ 160)$ & $(0.0625,\ 160)$ \\
+ & $M=100$ & $(0.25,\ 1600)$ & $(0.125,\ 1600)$ & $(0.0625,\ 1600)$ \\
+\addlinespace[3pt]
+Squared-hinge & $M=1$ & $(0.125,\ 16)$ & $(0.03125,\ 16)$ & $(0.0078125,\ 16)$ \\
+ & $M=10$ & $(1.25,\ 160)$ & $(0.3125,\ 160)$ & $(0.078125,\ 160)$ \\
+ & $M=100$ & $(12.5,\ 1600)$ & $(3.125,\ 1600)$ & $(0.78125,\ 1600)$ \\
+\addlinespace[3pt]
+$q$-loss & --- & $(0.0625,\ 12.8)$ & $(0.015625,\ 12.387097)$ & $(0.00390625,\ 12.190476)$ \\
+\addlinespace[3pt]
+BCE & $y=0$ & $(0.125,\ 2)$ & $(0.03125,\ 2)$ & $(0.0078125,\ 2)$ \\
+ & $y=1$ & $(0.125,\ 4)$ & $(0.03125,\ 4)$ & $(0.0078125,\ 4)$ \\
+\addlinespace[3pt]
+Cubic & --- & $(0.101776381,\ 18.898881)$ & $(0.012722048,\ 21.957306)$ & $(0.001590256,\ 23.621659)$ \\
+\addlinespace[3pt]
+Sixth-degree & --- & $(0.031952727,\ 16.407785)$ & $(0.031952727,\ 26.329531)$ & $(0.0140625,\ 34.188847)$ \\
+\midrule
+\multicolumn{5}{@{}l}{Quadratization penalties $\lambda_R$} \\
+\midrule
+Cubic & --- & $6.299627$ & $7.319102$ & $7.873886$ \\
+Sixth-degree & --- & $5.469262$ & $8.77651$ & $11.396282$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

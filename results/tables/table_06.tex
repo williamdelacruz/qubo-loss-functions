@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering
+\caption{Minimum empirical risk and number of optimal models under changes in binary precision and parameter intervals. Each common interval contains 64 models with three bits per parameter (step $1/4$) and 225 models with four bits per parameter (step $1/8$), with the coarser grid nested in the finer grid. The four-bit models are selected from previously verified QUBO evaluations without constructing new constrained QUBOs. Boldface indicates a strict decrease in minimum risk under refinement. Native encoding intervals are defined in Appendix~\ref{app:learning-data-encodings}.}
+\label{tab:training-encoding-sensitivity}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+& & \multicolumn{2}{c}{Minimum $J$} &
+\multicolumn{2}{c}{Optimal models} \\
+\cmidrule(lr){3-4}
+\cmidrule(lr){5-6}
+Loss & \shortstack[l]{Common\\interval} & 3-bit & 4-bit & 3-bit & 4-bit \\
+\midrule
+MSE & $[-1,\tfrac{3}{4}]$ & $\tfrac{1}{16}$ & $\boldsymbol{\tfrac{11}{192}}$ & 1 & 1 \\
+ & $[-\tfrac{3}{4},1]$ & $\tfrac{1}{16}$ & $\boldsymbol{\tfrac{3}{64}}$ & 2 & 1 \\
+\addlinespace[3pt]
+MAE & $[-1,\tfrac{3}{4}]$ & $\tfrac{1}{6}$ & $\tfrac{1}{6}$ & 1 & 1 \\
+ & $[-\tfrac{3}{4},1]$ & $\tfrac{1}{6}$ & $\tfrac{1}{6}$ & 2 & 3 \\
+\addlinespace[3pt]
+Hinge & $[-1,\tfrac{3}{4}]$ & $\tfrac{23}{48}$ & $\tfrac{23}{48}$ & 1 & 2 \\
+ & $[-\tfrac{3}{4},1]$ & $\tfrac{5}{12}$ & $\tfrac{5}{12}$ & 3 & 5 \\
+\addlinespace[3pt]
+Squared-hinge & $[-1,\tfrac{3}{4}]$ & $\tfrac{73}{192}$ & $\boldsymbol{\tfrac{143}{384}}$ & 1 & 1 \\
+ & $[-\tfrac{3}{4},1]$ & $\tfrac{7}{24}$ & $\boldsymbol{\tfrac{109}{384}}$ & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table*}

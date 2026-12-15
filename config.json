@@ -1,0 +1,70 @@
+{
+  "constraint_penalties": [1, 10, 100],
+  "reference_penalty": 100,
+  "penalized_losses": ["MAE", "hinge", "squared-hinge"],
+  "individual_losses": {
+    "losses": ["MSE", "MAE", "hinge", "squared-hinge", "q-loss", "BCE", "cubic", "sixth-degree"],
+    "binary_precisions": [4, 5, 6],
+    "encodings": {
+      "residual": {"interval": [-2, 2], "upper_included": false},
+      "margin": {"interval": [-2, 2], "upper_included": false},
+      "BCE_score": {"interval": [-4, 4], "upper_included": false},
+      "nonnegative_auxiliary": {"interval": [0, 4], "upper_included": false},
+      "q_t": {"interval": [-2, 4], "upper_included": true},
+      "hinge_t": {"bits": 1, "offset": 0, "step": -1}
+    },
+    "regression_target": 0,
+    "margin_class_label": 1,
+    "BCE_labels": [0, 1],
+    "q": "-1/2"
+  },
+  "polynomial_calibration": {
+    "degrees": [3, 6],
+    "margin_interval": [-2, 2],
+    "number_of_points": 401,
+    "sixth_degree_leading_coefficient": "0.01",
+    "coefficient_decimal_places": 12
+  },
+  "training": {
+    "model_parameters": ["w", "b"],
+    "regularization": 0,
+    "tasks": {
+      "regression": {"dataset": "data/regression.csv", "losses": ["MSE", "MAE"]},
+      "classification": {"dataset": "data/classification.csv", "losses": ["hinge", "squared-hinge"]}
+    },
+    "parameter_encodings": [
+      {"name": "baseline_3bit", "bits": 3, "offset": -1, "step": "1/4"},
+      {"name": "shifted_3bit", "bits": 3, "offset": "-3/4", "step": "1/4"},
+      {"name": "refined_4bit_fixed_low", "bits": 4, "offset": -1, "step": "1/8"},
+      {"name": "refined_4bit_shifted", "bits": 4, "offset": "-7/8", "step": "1/8"}
+    ],
+    "nonnegative_auxiliary_encodings": {
+      "3": {
+        "MAE": {"bits": 4, "offset": 0, "step": "1/4"},
+        "hinge": {"bits": 5, "offset": 0, "step": "1/8"},
+        "squared-hinge": {"bits": 5, "offset": 0, "step": "1/8"}
+      },
+      "4": {
+        "MAE": {"bits": 5, "offset": 0, "step": "1/8"},
+        "hinge": {"bits": 6, "offset": 0, "step": "1/16"},
+        "squared-hinge": {"bits": 6, "offset": 0, "step": "1/16"}
+      }
+    },
+    "penalty_sensitivity_encoding": "baseline_3bit",
+    "common_interval_comparisons": [
+      ["baseline_3bit", "refined_4bit_fixed_low"],
+      ["shifted_3bit", "refined_4bit_shifted"]
+    ]
+  },
+  "verification": {
+    "polynomial_exhaustive_auxiliary_bit_limit": 12
+  },
+  "figures": {
+    "png_dpi": 600,
+    "figure_01": {"argument_points": 801, "probability_interval": ["0.01", "0.99"]},
+    "figure_03": {"loss": "squared-hinge", "binary_precision": 4, "constraint_penalties": [1, 100], "curve_points": 1201},
+    "figure_04": {"margin_points": 1601},
+    "figure_06": {"penalty_comparison_precision": 6},
+    "figure_07": {"encoding": "baseline_3bit", "regression_alternative_penalty": 1, "curve_interval": ["-1.1", "1.1"], "curve_points": 400}
+  }
+}

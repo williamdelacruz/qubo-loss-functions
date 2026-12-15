@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Parameters of the affine binary encodings used to evaluate individual loss functions: offset $x_0$, signed discretization step $s_x$, and encoding domain. All quantities use $K\in\{4,5,6\}$ bits, except for the single-bit hinge variable.}
+\label{tab:loss-encoding-parameters}
+\small
+\begin{tabular}{llll}
+\toprule
+Quantity & $x_0$ & $s_x$ & Domain \\
+\midrule
+Residual ($r$) & $-2$ & $4/2^K$ & $[-2,2)$ \\
+Margin ($m$) & $-2$ & $4/2^K$ & $[-2,2)$ \\
+BCE score ($\eta$) & $-4$ & $8/2^K$ & $[-4,4)$ \\
+Auxiliaries ($u,v,\xi$) & $0$ & $4/2^K$ & $[0,4)$ \\
+$q$-loss ($t$) & $-2$ & $6/(2^K-1)$ & $[-2,4]$ \\
+Hinge ($t$, 1 bit) & $0$ & $-1$ & $\{-1,0\}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

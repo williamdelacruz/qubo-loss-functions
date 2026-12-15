@@ -1,0 +1,9 @@
+loss,common_interval,coarse_design,fine_design,min_3bit_exact,min_4bit_exact,optimal_models_3bit,optimal_models_4bit,delta_4_minus_3_exact,models_3bit,models_4bit
+MSE,"[-1,3/4]",baseline_3bit,refined_4bit_fixed_low,1/16,11/192,1,1,-1/192,64,225
+MSE,"[-3/4,1]",shifted_3bit,refined_4bit_shifted,1/16,3/64,2,1,-1/64,64,225
+MAE,"[-1,3/4]",baseline_3bit,refined_4bit_fixed_low,1/6,1/6,1,1,0,64,225
+MAE,"[-3/4,1]",shifted_3bit,refined_4bit_shifted,1/6,1/6,2,3,0,64,225
+hinge,"[-1,3/4]",baseline_3bit,refined_4bit_fixed_low,23/48,23/48,1,2,0,64,225
+hinge,"[-3/4,1]",shifted_3bit,refined_4bit_shifted,5/12,5/12,3,5,0,64,225
+squared-hinge,"[-1,3/4]",baseline_3bit,refined_4bit_fixed_low,73/192,143/384,1,1,-1/128,64,225
+squared-hinge,"[-3/4,1]",shifted_3bit,refined_4bit_shifted,7/24,109/384,1,1,-1/128,64,225

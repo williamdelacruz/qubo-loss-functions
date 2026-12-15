@@ -1,0 +1,32 @@
+\begin{table*}[t]
+\centering
+\caption{Empirical optima, logical resources, and coefficient dynamic ranges of the training QUBOs, using $M=100$ for MAE, hinge, and squared-hinge. Empirical optima and coefficient measures ($B_Q$ and $R_Q$) correspond to the original encoding with three bits per parameter. Logical bit counts, quadratic interactions, and graph densities are reported for encodings with three and four bits per parameter and lower bound $-1$. Logical bits are given as parameter$+$auxiliary counts, and graph density is $\rho=|E_G|/\binom{|V_G|}{2}$.}
+\label{tab:training-baseline-resources}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}lccccrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{3-bit optimum}
+ & \multicolumn{2}{c}{Logical bits}
+ & \multicolumn{2}{c}{Interactions}
+ & \multicolumn{2}{c}{Density $\rho$}
+ & \multicolumn{2}{c}{3-bit coefficients} \\
+\cmidrule(lr){2-3}
+\cmidrule(lr){4-5}
+\cmidrule(lr){6-7}
+\cmidrule(lr){8-9}
+\cmidrule(lr){10-11}
+Loss & $\min J$ & $(w^*,b^*)$
+ & 3-bit & 4-bit
+ & 3-bit & 4-bit
+ & 3-bit & 4-bit
+ & $B_Q$ & $R_Q$ \\
+\midrule
+MSE & $\frac{1}{16}$ & $(\frac{3}{4},\frac{1}{4})$ & $6+0$ & $8+0$ & 6 & 12 & 0.400 & 0.429 & 3.46 & $11$ \\
+MAE & $\frac{1}{6}$ & $(\frac{3}{4},0)$ & $6+48$ & $8+60$ & 414 & 682 & 0.289 & 0.299 & 9.73 & $851$ \\
+Hinge & $\frac{23}{48}$ & $(\frac{3}{4},\frac{3}{4})$ & $6+66$ & $8+78$ & 666 & 1000 & 0.261 & 0.274 & 13.64 & $12{,}800$ \\
+Squared-hinge & $\frac{73}{192}$ & $(\frac{3}{4},\frac{1}{4})$ & $6+60$ & $8+72$ & 576 & 888 & 0.269 & 0.281 & 10.64 & $1{,}600$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

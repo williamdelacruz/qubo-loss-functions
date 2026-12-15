@@ -1,0 +1,30 @@
+\begin{table*}[t]
+\centering
+\caption{Penalty sensitivity of the training QUBOs under the original three-bit encoding. The maximum absolute objective error is evaluated over all 64 parameter configurations. The signed gap is $\Delta^\ast=E_Q^\ast-J^\ast$, where $E_Q^\ast$ and $J^\ast$ are the minimum QUBO energy after minimization over auxiliary variables and the minimum direct empirical risk, respectively. The unique QUBO minimizing pair is $(w_Q^\ast,b_Q^\ast)$, and $J(w_Q^\ast,b_Q^\ast)$ is its direct empirical risk. The direct optima are given in Table~\ref{tab:training-baseline-resources}. Checkmarks and crosses indicate whether the complete minimizing sets agree. MSE requires no constraint penalty.}
+\label{tab:training-penalty-sensitivity}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Loss & $M$ &
+\shortstack{Max. abs.\\error} &
+\shortstack{Min. gap\\$\Delta^\ast$} &
+\shortstack{QUBO optimum\\$(w_Q^\ast,b_Q^\ast)$} &
+\shortstack{Direct risk at\\QUBO optimum\\$J(w_Q^\ast,b_Q^\ast)$} &
+\shortstack{Complete argmin\\preserved?} \\
+\midrule
+MAE & 1 & $\tfrac{1}{4}$ & $-\tfrac{5}{48}$ & $(\tfrac{3}{4},\tfrac{1}{4})$ & $\tfrac{1}{4}$ & $\times$ \\
+ & 10 & $0$ & $0$ & $(\tfrac{3}{4},0)$ & $\tfrac{1}{6}$ & $\checkmark$ \\
+ & 100 & $0$ & $0$ & $(\tfrac{3}{4},0)$ & $\tfrac{1}{6}$ & $\checkmark$ \\
+\addlinespace[3pt]
+Hinge & 1 & $\tfrac{1}{4}$ & $-\tfrac{79}{384}$ & $(\tfrac{3}{4},\tfrac{3}{4})$ & $\tfrac{23}{48}$ & $\checkmark$ \\
+ & 10 & $0$ & $0$ & $(\tfrac{3}{4},\tfrac{3}{4})$ & $\tfrac{23}{48}$ & $\checkmark$ \\
+ & 100 & $0$ & $0$ & $(\tfrac{3}{4},\tfrac{3}{4})$ & $\tfrac{23}{48}$ & $\checkmark$ \\
+\addlinespace[3pt]
+Squared-hinge & 1 & $\tfrac{49}{24}$ & $-\tfrac{3}{16}$ & $(\tfrac{3}{4},\tfrac{1}{4})$ & $\tfrac{73}{192}$ & $\checkmark$ \\
+ & 10 & $\tfrac{45}{128}$ & $-\tfrac{5}{384}$ & $(\tfrac{3}{4},\tfrac{1}{4})$ & $\tfrac{73}{192}$ & $\checkmark$ \\
+ & 100 & $0$ & $0$ & $(\tfrac{3}{4},\tfrac{1}{4})$ & $\tfrac{73}{192}$ & $\checkmark$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
