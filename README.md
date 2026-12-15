@@ -61,3 +61,8 @@ All scientific outputs are written to `results/`. The complete run also executes
 - [LaTeX tables](results/tables/)
 
 For details on the generated files and their sources, see the [results map](docs/results.md). For numerical conventions, individual commands and verification, see [reproducibility notes](docs/reproducibility.md).
+
+
+## License
+
+This project is released under the [MIT License](LICENSE).
